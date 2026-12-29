@@ -30,11 +30,9 @@ const JUEGOS=[
 ['impostor','🕵️','Impostor','Para el coche, con amigos',impostor]];
 function menu(){ir(null)}
 function ir(id){limpiar();limpiar=()=>{};window.scrollTo(0,0);
- const j=JUEGOS.find(x=>x[0]===id);$('#titulo').textContent=j?j[2]:'Modo Avión';$('#atras').style.visibility=j?'visible':'hidden';
+ const j=JUEGOS.find(x=>x[0]===id);$('#titulo').textContent=j?j[2]:'Modo Avión';$('#atras').style.display=j?'':'none';
  if(j)return j[4]();
- const rej=l=>'<div class="menu">'+l.map(x=>`<button data-j="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')+'</div>';
- h('<h2>De pensar</h2>'+rej(JUEGOS.slice(0,9))+'<h2>Clásicos</h2>'+rej(JUEGOS.slice(9))+'<p class="nota">Sin internet y sin anuncios</p>');
- app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>ir(b.dataset.j))}
+ portada()}
 
 /* ---- Rumbo a la Luna ---- */
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'').replace(/^(el|la|rio|islas?)(?=.{4,})/,'');
@@ -75,7 +73,7 @@ function dosmil(){
  function pon(){const v=[];e.g.forEach((f,y)=>f.forEach((c,x)=>c||v.push([y,x])));if(v.length){const[y,x]=v[azar(v.length)];e.g[y][x]=Math.random()<.9?2:4}}
  h(`<div class="fila"><span id="p"></span><button id="n">Nueva</button></div><div id="t" class="t2048"></div><p id="m" class="nota"></p>`);
  function pinta(){guarda('2048',e);$('#p').textContent=`Puntos ${e.p} · Récord ${Math.max(e.p,lee('r2048',0))}`;guarda('r2048',Math.max(e.p,lee('r2048',0)));
-  $('#t').innerHTML=e.g.flat().map(c=>`<div style="background:${c?`hsl(${45-Math.log2(c)*9} 80% ${70-Math.log2(c)*3}%)`:'#24314f'}">${c||''}</div>`).join('');
+  $('#t').innerHTML=e.g.flat().map(c=>`<div style="background:${c?`hsl(${45-Math.log2(c)*9} 80% ${70-Math.log2(c)*3}%)`:'#121b4d'}">${c||''}</div>`).join('');
   $('#m').textContent=['i','d','a','b'].some(d=>mueve(e.g,d).cambia)?'Desliza el dedo':'Fin de la partida'}
  $('#n').onclick=nueva;deslizar($('#t'),d=>{const r=mueve(e.g,d);if(r.cambia){e.g=r.n;e.p+=r.pts;pon();pinta()}});
  e?pinta():nueva();
@@ -130,7 +128,7 @@ function serpiente(){
  const N=17;h(`<div class="fila"><span id="p"></span><button id="n">Empezar</button></div><canvas id="c" width="340" height="340"></canvas><p class="nota">Desliza para girar</p>`);
  const c=$('#c').getContext('2d');let s,d,sig,com,vivo=false;
  const nueva=()=>{let p;do p=[azar(N),azar(N)];while(s.some(q=>''+q===''+p));return p};
- function pinta(){c.fillStyle='#24314f';c.fillRect(0,0,340,340);c.fillStyle='#ff6b6b';c.fillRect(com[0]*20+2,com[1]*20+2,16,16);c.fillStyle='#7ee787';s.forEach(([x,y])=>c.fillRect(x*20+1,y*20+1,18,18));$('#p').textContent=`Puntos ${s.length-3} · Récord ${lee('snake',0)}`}
+ function pinta(){c.fillStyle='#121b4d';c.fillRect(0,0,340,340);c.fillStyle='#ff6b57';c.fillRect(com[0]*20+2,com[1]*20+2,16,16);c.fillStyle='#35c99a';s.forEach(([x,y])=>c.fillRect(x*20+1,y*20+1,18,18));$('#p').textContent=`Puntos ${s.length-3} · Récord ${lee('snake',0)}`}
  function reset(){s=[[8,8],[7,8],[6,8]];d=sig='d';com=nueva();pinta()}
  $('#n').onclick=()=>{reset();vivo=true};
  deslizar($('#c'),k=>{const op={d:'i',i:'d',a:'b',b:'a'};if(k!==op[d])sig=k});
